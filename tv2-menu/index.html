@@ -5,11 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bath Street Market • TV 2</title>
   <link rel="stylesheet" href="../signage-assets/player.css?v=2">
+  <style>
+    /* Match the reference's #C30000 red on the 84 px title bar.
+       The image is sampled at its original 3840 x 720 size so
+       the existing text and layout stay in exactly the same place. */
+    .slide[data-kind="menu"]::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3840px;
+      height: 84px;
+      background-image: url("../signage-assets/menu-tv2.png");
+      background-position: left top;
+      background-repeat: no-repeat;
+      background-size: 3840px 720px;
+      filter: url(#bsm-title-red);
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body data-screen="tv2">
+  <!-- Color mapping for the title bar only. White, cream and gold are preserved. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+    <defs>
+      <filter id="bsm-title-red" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          1.481086028 -1.058389262 0.389932886 0 0.187370348
+          -0.144905430 1.318791946 -0.117449664 0 -0.056436852
+          -0.115924344 0.255033557 0.906040268 0 -0.045149481
+          0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
   <main id="stage" aria-label="Bath Street Market digital menu">
     <div id="canvas">
-      <div class="slide visible"><img src="../signage-assets/menu-tv2.png" alt="Bath Street Market TV 2 menu"><div class="prices"></div></div>
+      <div class="slide visible" data-kind="menu"><img src="../signage-assets/menu-tv2.png" alt="Bath Street Market TV 2 menu"><div class="prices"></div></div>
       <div class="slide"><img alt=""><div class="prices"></div></div>
     </div>
   </main>
