@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bath Street Market • Promotion Manager</title>
-  <link rel="stylesheet" href="manager.css?v=2">
+  <link rel="stylesheet" href="manager.css?v=3">
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="brand-icon">BS</span><div><strong>Bath Street Market</strong><small>Digital signage</small></div></div><span id="status" class="status">Loading playlist…</span></header>
   <main>
-    <div class="intro"><div><h1>Manage your TV menus</h1><p>Prepare changes here, then publish the update files through GitHub.</p></div><button id="export" class="primary" disabled>Download update ZIP</button></div>
+    <div class="intro"><div><h1>Manage your TV menus</h1><p>Set the display timing and promotions for both TVs.</p></div><div class="publish-actions"><button id="publish" class="primary" disabled>Publish to TVs</button><button id="export" class="secondary" disabled>Download ZIP (backup)</button></div></div>
+    <div class="connection"><span id="connection-status" class="muted">Checking publish availability…</span><button id="change-token" class="text-button" type="button" hidden disabled>Use another token</button></div>
+    <section id="token-panel" class="token-panel" hidden><h2>GitHub access</h2><p>Use the same access token as the Menu Admin, with Contents read and write access on BathStreetMarket.</p><form id="token-form"><label for="token">GitHub access token</label><input id="token" type="password" autocomplete="new-password" required><label class="check remember"><input id="remember-token" type="checkbox"> Remember on this trusted computer (also used by Menu Admin)</label><div class="publish-actions"><button class="primary" type="submit">Publish to TVs</button><button class="secondary" id="cancel-token" type="button">Cancel</button></div></form></section>
     <div id="message" class="notice" role="status" hidden></div>
     <section>
       <div class="section-head"><div><h2>Menu boards</h2><p>Live prices come from your existing menu admin; edit promotion timing here.</p></div><label class="fade">Transition<select id="fade"><option value="0">Instant</option><option value="400">Fast fade · 0.4s</option><option value="700">Smooth fade · 0.7s</option><option value="1200">Slow fade · 1.2s</option><option value="2000">Very slow fade · 2s</option></select></label></div>
@@ -26,10 +28,11 @@
         <div class="fields"><label>Promotion name<input id="name" type="text" maxlength="100" placeholder="Weekend special"></label><fieldset><legend>Show on</legend><label class="check"><input id="on-tv1" type="checkbox" checked> TV 1</label><label class="check"><input id="on-tv2" type="checkbox" checked> TV 2</label></fieldset><label>Display time <input id="duration" type="number" min="1" max="600" value="8"> sec</label><button class="primary" type="submit" id="add" disabled>Add to playlist draft</button></div>
       </div></form>
     </section>
-    <section class="publish"><h2>Publish your changes</h2><ol><li>Click <strong>Download update ZIP</strong> and extract it.</li><li>Open the <a href="https://github.com/BathStreetMarket/BathStreetMarket" target="_blank" rel="noopener">BathStreetMarket GitHub repository</a>.</li><li>Upload the extracted <code>signage-assets</code> folder into the repository's publishing root and commit. Keep the other existing files.</li><li>After GitHub Pages deploys, the TVs check for the updated playlist automatically.</li></ol><p>There is no server or GitHub credential on this page. Draft changes are not published until you commit the downloaded files.</p></section>
+    <section class="publish"><h2>Publishing</h2><p>Click <strong>Publish to TVs</strong> to commit the playlist and new promotional images together. After <a href="https://github.com/BathStreetMarket/BathStreetMarket/actions" target="_blank" rel="noopener">GitHub Pages deploys</a>, both TVs automatically check the updated playlist every 30 seconds.</p><p>Only promotional images and their playlist are changed. Menu prices are managed separately in the existing Menu Admin.</p><p>Use <strong>Download ZIP (backup)</strong> if direct publishing is unavailable. Extract it and merge its <code>signage-assets</code> folder into the repository. Never upload a stale backup over another person's changes.</p><p>Use your own trusted computer to publish. A token is never committed to the repository; if you choose to remember it, it is stored in this browser.</p></section>
   </main>
   <script src="../signage-assets/config.js"></script>
   <script src="zip.js"></script>
-  <script src="manager.js"></script>
+  <script src="publisher.js?v=3"></script>
+  <script src="manager.js?v=3"></script>
 </body>
 </html>
