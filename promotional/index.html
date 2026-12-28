@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bath Street Market • Promotion Manager</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-icon">BS</span><div><strong>Bath Street Market</strong><small>Digital signage</small></div></div><span id="status" class="status">Loading playlist…</span></header>
+  <main>
+    <div class="intro"><div><h1>Manage your TV menus</h1><p>Prepare changes here, then publish the update files through GitHub.</p></div><button id="export" class="primary" disabled>Download update ZIP</button></div>
+    <div id="message" class="notice" role="status" hidden></div>
+    <section>
+      <div class="section-head"><h2>Menu boards</h2><label class="fade">Transition<select id="fade"><option value="0">Instant</option><option value="400">Fast fade · 0.4s</option><option value="700">Smooth fade · 0.7s</option><option value="1200">Slow fade · 1.2s</option><option value="2000">Very slow fade · 2s</option></select></label></div>
+      <div class="boards">
+        <article><div class="board-title"><div><h3>TV 1</h3><p>Breakfast, sandwiches, chicken &amp; burgers</p></div><a class="secondary" href="../tv1-menu/" target="_blank" rel="noopener">Open TV 1 ↗</a></div><img class="board-img" src="../signage-assets/menu-tv1.png" alt="TV 1 menu"><div class="board-settings"><label>Display time <input id="menu-tv1" type="number" min="1" max="600" value="60"> sec</label></div></article>
+        <article><div class="board-title"><div><h3>TV 2</h3><p>Cheesesteaks, hoagies &amp; more</p></div><a class="secondary" href="../tv2-menu/" target="_blank" rel="noopener">Open TV 2 ↗</a></div><img class="board-img" src="../signage-assets/menu-tv2.png" alt="TV 2 menu"><div class="board-settings"><label>Display time <input id="menu-tv2" type="number" min="1" max="600" value="60"> sec</label></div></article>
+      </div>
+    </section>
+    <section><div class="section-head"><div><h2>Promotions</h2><p>These images play in order after each TV's menu.</p></div><span id="count" class="muted"></span></div><div id="list"></div></section>
+    <section class="upload-card">
+      <h2>Add an image</h2>
+      <form id="form"><div class="upload-layout">
+        <label for="file" class="drop"><input id="file" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"><img id="preview" alt="Selected image" hidden><span id="drop-label"><strong>Choose a promotional image</strong><small>PNG, JPG or WebP • up to 15 MB</small><small>Recommended size: 3840 × 720</small></span><span id="details"></span></label>
+        <div class="fields"><label>Promotion name<input id="name" type="text" maxlength="100" placeholder="Weekend special"></label><fieldset><legend>Show on</legend><label class="check"><input id="on-tv1" type="checkbox" checked> TV 1</label><label class="check"><input id="on-tv2" type="checkbox" checked> TV 2</label></fieldset><label>Display time <input id="duration" type="number" min="1" max="600" value="8"> sec</label><button class="primary" type="submit" id="add" disabled>Add to playlist draft</button></div>
+      </div></form>
+    </section>
+    <section class="publish"><h2>Publish your changes</h2><ol><li>Click <strong>Download update ZIP</strong> and extract it.</li><li>Open the <a href="https://github.com/BathStreetMarket/BathStreetMarket" target="_blank" rel="noopener">BathStreetMarket GitHub repository</a>.</li><li>Upload the extracted <code>signage-assets</code> folder into the repository's publishing root and commit. Keep the other existing files.</li><li>After GitHub Pages deploys, the TVs check for the updated playlist automatically.</li></ol><p>There is no server or GitHub credential on this page. Draft changes are not published until you commit the downloaded files.</p></section>
+  </main>
+  <script src="../signage-assets/config.js"></script>
+  <script src="zip.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>
