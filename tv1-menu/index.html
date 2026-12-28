@@ -4,11 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bath Street Market • TV 1</title>
-  <link rel="stylesheet" href="../signage-assets/player.css">
+  <link rel="stylesheet" href="../signage-assets/player.css?v=2">
 </head>
 <body data-screen="tv1">
-  <main id="stage"><img src="../signage-assets/menu-tv1.png" class="visible" alt="Bath Street Market menu one"><img alt=""></main>
+  <main id="stage" aria-label="Bath Street Market digital menu">
+    <div id="canvas">
+      <div class="slide visible"><img src="../signage-assets/menu-tv1.png" alt="Bath Street Market TV 1 menu"><div class="prices"></div></div>
+      <div class="slide"><img alt=""><div class="prices"></div></div>
+    </div>
+  </main>
   <script src="../signage-assets/config.js"></script>
-  <script src="../signage-assets/player.js"></script>
+  <script src="../signage-assets/live-prices.js?v=2"></script>
+  <script src="../signage-assets/player.js?v=2"></script>
 </body>
 </html>
