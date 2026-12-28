@@ -1,7 +1,20 @@
 {
-  "menuDuration": {"tv1": 60, "tv2": 60},
-  "transitionMs": 700,
+  "menuDuration": {
+    "tv1": 60,
+    "tv2": 60
+  },
+  "transitionMs": 1200,
   "promotions": [
-    {"id":"drinks","name":"Coffee, Soft Drinks & Slurpee","file":"promotions/drinks-promo.png","screens":["tv1","tv2"],"duration":8,"enabled":true}
+    {
+      "id": "drinks",
+      "name": "Coffee, Soft Drinks & Slurpee",
+      "file": "promotions/drinks-promo.png",
+      "screens": [
+        "tv1",
+        "tv2"
+      ],
+      "duration": 8,
+      "enabled": true
+    }
   ]
 }
