@@ -250,7 +250,7 @@ window.MENU = {
             {
               "name": "Cheeseburger",
               "desc": "Mayo, ketchup, lettuce, fried or regular onions, tomatoes",
-              "price": "$5.50",
+              "price": "$5.99",
               "tag": "Chef's Special",
               "img": "images/cheeseburger-mv9nhubv0.jpg"
             },
